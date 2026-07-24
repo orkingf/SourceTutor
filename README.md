@@ -1,2 +1,68 @@
 # SourceTutor
-An assistant for help learning paper or new-tech driven by llm
+
+SourceTutor 把一篇技术论文转化为“可阅读、可提问、可测试”的学习单元。MVP 聚焦完整闭环：
+
+```text
+PDF / Markdown / 技术网页
+→ 章节与证据块
+→ 三层导读与学习目标
+→ 带原文引用的问答
+→ 选中文本解释
+→ 三道主动回忆题
+→ 可解释的学习报告
+```
+
+当前版本提供不依赖外部模型密钥的可验证基线：章节解析、关键词检索、证据充分性判断、引用绑定、规则化测评和 SQLite 学习记录均可本地运行。后续接入 LLM 时，这套基线仍可作为回退路径和评测对照组。
+
+## 快速开始
+
+要求 Python 3.11 或更高版本。
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
+python -m uvicorn backend.app.main:app --reload
+```
+
+打开 http://127.0.0.1:8000，点击“加载演示论文”即可体验完整链路。API 文档位于 http://127.0.0.1:8000/docs。
+
+运行测试：
+
+```powershell
+python -m pytest
+```
+
+## MVP 验收范围
+
+- 支持文本型 PDF、Markdown、纯文本和普通技术网页。
+- 自动识别章节，保存章节、学习目标、概念和证据块。
+- 生成一句话摘要、3 分钟导读和关键概念。
+- 问答返回结论、解释、逐条原文证据和证据状态。
+- 选中文本后生成通俗改写、核心术语和阅读步骤。
+- 每章生成回忆、原因和边界三类题目。
+- 根据概念覆盖率评分，输出遗漏概念和下一步行动。
+- SQLite 保存文档、题目和最近一次学习尝试。
+
+明确不在本版范围内：扫描版 PDF OCR、复杂双栏版面恢复、长期记忆、间隔重复、跨论文知识图谱、代码执行、论文复现和团队协作。
+
+## 项目结构
+
+```text
+SourceTutor/
+├── backend/app/           # API、数据层和领域服务
+├── frontend/              # 三栏学习工作台
+├── examples/              # 可直接导入的演示论文
+├── tests/                 # 核心闭环 API 测试
+├── docs/                  # 架构、对象模型和评测说明
+└── data/                  # 运行时 SQLite（不提交）
+```
+
+## 核心约束
+
+1. **答案必须附证据。** 检索不到相关证据时明确返回“原文未提供”。
+2. **学习状态必须可解释。** 分数来自回答对目标概念的覆盖，而不是模型随意打分。
+3. **生成与原文分离。** 引用保存章节、段落和原文片段。
+4. **单体优先。** MVP 使用模块化单体，避免过早拆分微服务。
+
+更多设计说明见 `docs/architecture.md` 和 `docs/evaluation.md`。

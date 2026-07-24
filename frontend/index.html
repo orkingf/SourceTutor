@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SourceTutor · 论文学习工作台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><b>S</b><span><strong>SourceTutor</strong><small>Evidence-first learning</small></span></div>
+  <div class="actions"><button id="demo">加载演示论文</button><label>导入论文<input id="file" type="file" accept=".pdf,.md,.markdown,.txt" hidden></label></div>
+</header>
+<main class="workspace">
+  <aside class="sidebar">
+    <div class="eyebrow">LEARNING UNIT</div><h1 id="docTitle">从一篇论文开始</h1><p id="docMeta">PDF · Markdown · 技术网页</p>
+    <section class="progress"><span>本次学习进度 <b id="progressText">0%</b></span><i><em id="progressBar"></em></i><small id="mastery">尚未开始测验</small></section>
+    <nav id="chapters"><button class="chapter active"><b>00</b><span><strong>等待导入</strong><small>自动识别章节</small></span></button></nav>
+    <form id="urlForm"><small>从技术网页导入</small><div><input id="url" type="url" placeholder="https://…" required><button>↗</button></div></form>
+  </aside>
+  <section class="reader">
+    <header><div><div class="eyebrow">CURRENT CHAPTER</div><h2 id="chapterTitle">一处专注阅读，一处验证理解</h2></div><button class="round" id="report">◎</button></header>
+    <section class="summary" id="summary"><mark>3 分钟导读</mark><p>导入论文后，系统会把原文转成章节、学习目标和证据块。你可以针对原文提问、选中文本请求解释，并用主动回忆题验证理解。</p></section>
+    <section class="objectives" id="objectives"><h3>学习目标</h3><ul><li>理解论文试图解决的问题</li><li>用原文证据解释关键设计</li><li>识别方法的边界与限制</li></ul></section>
+    <article id="paper"><p>这里将显示当前章节的原文。选中任意文字，右侧会提供基于原文的结构化解释。</p></article>
+    <button id="selection">解释所选内容 →</button>
+  </section>
+  <aside class="assistant">
+    <header><div><div class="eyebrow">STUDY PARTNER</div><h2>学习助手</h2></div><span>● 基于原文</span></header>
+    <nav class="tabs"><button class="active" data-tab="ask">问答</button><button data-tab="quiz">测验</button><button data-tab="report">报告</button></nav>
+    <section class="panel active" id="askPanel"><div class="feed" id="feed"><div class="empty"><b>✦</b><h3>先读，再问，再验证</h3><p>每个回答都会显示原文证据；证据不足时明确拒答。</p></div></div><form id="askForm"><textarea id="question" placeholder="问一个只能从论文中回答的问题…" required></textarea><button>提问 ↑</button></form></section>
+    <section class="panel" id="quizPanel"><div id="quizBox" class="box"><div class="empty"><b>03</b><h3>三道主动回忆题</h3><p>选择章节后开始测验。</p><button id="startQuiz" class="primary">开始本章测验</button></div></div></section>
+    <section class="panel" id="reportPanel"><div id="reportBox" class="box"><div class="empty"><b>◎</b><h3>学习报告</h3><p>完成题目后显示掌握状态与薄弱概念。</p></div></div></section>
+  </aside>
+</main>
+<div id="toast"></div>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

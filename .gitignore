@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.venv/
+data/*.db
+data/*.db-*
+uploads/
+.env
+.DS_Store
+
+*.egg-info/
+output/playwright/
+.playwright-cli/
+pytest-cache-files-*/
